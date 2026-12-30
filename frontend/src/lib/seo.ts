@@ -10,11 +10,13 @@ export function mapRankMathToMetadata(seo?: Partial<SeoMeta> | null, fallback?: 
     'YugTechs builds custom WordPress themes, ACF Pro blocks, headless CMS platforms, Webflow, Shopify, MERN, and Next.js web applications.';
   const rawCanonical = seo?.canonical || (fallback?.path ? `${env.siteUrl}${fallback.path}` : `${env.siteUrl}/`);
   let canonical = rawCanonical;
+  let isRoot = false;
   try {
     const parsed = new URL(rawCanonical);
     if (parsed.pathname === '' || parsed.pathname === '/') {
       parsed.pathname = '/';
       canonical = parsed.toString();
+      isRoot = true;
     }
   } catch {
     canonical = rawCanonical;
@@ -24,7 +26,9 @@ export function mapRankMathToMetadata(seo?: Partial<SeoMeta> | null, fallback?: 
   return {
     title,
     description,
-    alternates: { canonical },
+    // Root canonical with trailing slash is rendered directly in page.tsx so Next.js 15
+    // resolveAbsoluteUrlWithPathname() does not strip it down to result.origin.
+    ...(!isRoot ? { alternates: { canonical } } : {}),
     robots: {
       index: seo?.robots?.index ?? true,
       follow: seo?.robots?.follow ?? true,
