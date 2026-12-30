@@ -8,7 +8,17 @@ export function mapRankMathToMetadata(seo?: Partial<SeoMeta> | null, fallback?: 
     seo?.description ||
     fallback?.description ||
     'YugTechs builds custom WordPress themes, ACF Pro blocks, headless CMS platforms, Webflow, Shopify, MERN, and Next.js web applications.';
-  const canonical = seo?.canonical || (fallback?.path ? `${env.siteUrl}${fallback.path}` : env.siteUrl);
+  const rawCanonical = seo?.canonical || (fallback?.path ? `${env.siteUrl}${fallback.path}` : `${env.siteUrl}/`);
+  let canonical = rawCanonical;
+  try {
+    const parsed = new URL(rawCanonical);
+    if (parsed.pathname === '' || parsed.pathname === '/') {
+      parsed.pathname = '/';
+      canonical = parsed.toString();
+    }
+  } catch {
+    canonical = rawCanonical;
+  }
   const ogImage = seo?.openGraph?.image || undefined;
 
   return {
