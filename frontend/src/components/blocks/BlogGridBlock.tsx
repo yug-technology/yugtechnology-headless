@@ -8,7 +8,7 @@ import { formatDate } from '@/utils/formatDate';
 import type { BlogGridData } from '@/types/blocks';
 
 export function BlogGridBlock({ data }: { data: BlogGridData }) {
-  const posts = data.posts ?? [];
+  const posts = Array.isArray(data.posts) ? data.posts : [];
 
   return (
     <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">

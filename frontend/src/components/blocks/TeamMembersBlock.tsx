@@ -4,7 +4,7 @@ import { MediaImage } from '@/components/ui/MediaImage';
 import type { TeamMembersData } from '@/types/blocks';
 
 export function TeamMembersBlock({ data }: { data: TeamMembersData }) {
-  const members = data.members ?? [];
+  const members = Array.isArray(data.members) ? data.members : [];
 
   return (
     <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">

@@ -98,7 +98,7 @@ export function HeroBlock({ data }: { data: HeroData }) {
             </div>
           )}
 
-          {data.metrics && data.metrics.length > 0 && (
+          {Array.isArray(data.metrics) && data.metrics.length > 0 && (
             <div
               data-hero-item
               className="mt-14 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4"

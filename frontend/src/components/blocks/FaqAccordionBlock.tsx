@@ -10,7 +10,7 @@ import { buildFaqSchema } from '@/lib/schema';
 import type { FaqAccordionData } from '@/types/blocks';
 
 export function FaqAccordionBlock({ data }: { data: FaqAccordionData }) {
-  const faqs = data.faqs ?? [];
+  const faqs = Array.isArray(data.faqs) ? data.faqs : [];
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   if (faqs.length === 0) return null;

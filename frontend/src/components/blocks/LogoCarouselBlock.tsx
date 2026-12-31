@@ -3,7 +3,7 @@ import { MediaImage } from '@/components/ui/MediaImage';
 import type { LogoCarouselData } from '@/types/blocks';
 
 export function LogoCarouselBlock({ data }: { data: LogoCarouselData }) {
-  const logos = data.logos ?? [];
+  const logos = Array.isArray(data.logos) ? data.logos : [];
   if (logos.length === 0) return null;
 
   const duration = data.marquee_speed ? `${data.marquee_speed}s` : '32s';

@@ -23,7 +23,7 @@ export function IntroductionBlock({ data }: { data: IntroductionData }) {
                 dangerouslySetInnerHTML={{ __html: data.body }}
               />
             )}
-            {data.highlights && data.highlights.length > 0 && (
+            {Array.isArray(data.highlights) && data.highlights.length > 0 && (
               <div className="mt-8 grid grid-cols-2 gap-6 border-t border-black/10 pt-6 sm:grid-cols-3">
                 {data.highlights.map((item, idx) => (
                   <div key={idx}>

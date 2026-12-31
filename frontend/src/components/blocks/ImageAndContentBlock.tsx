@@ -23,7 +23,7 @@ export function ImageAndContentBlock({ data }: { data: ImageAndContentData }) {
                 dangerouslySetInnerHTML={{ __html: data.content }}
               />
             )}
-            {data.checklist && data.checklist.length > 0 && (
+            {Array.isArray(data.checklist) && data.checklist.length > 0 && (
               <ul className="mt-6 space-y-2.5 text-sm">
                 {data.checklist.map((entry, idx) => {
                   const text = typeof entry === 'string' ? entry : entry.item;

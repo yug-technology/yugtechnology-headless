@@ -12,7 +12,7 @@ const ICONS = {
 };
 
 export function FeaturesGridBlock({ data }: { data: FeaturesGridData }) {
-  const features = data.features ?? [];
+  const features = Array.isArray(data.features) ? data.features : [];
 
   return (
     <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">

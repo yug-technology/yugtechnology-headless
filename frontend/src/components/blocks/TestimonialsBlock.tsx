@@ -7,7 +7,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import type { TestimonialsData } from '@/types/blocks';
 
 export function TestimonialsBlock({ data }: { data: TestimonialsData }) {
-  const items = data.testimonials ?? [];
+  const items = Array.isArray(data.testimonials) ? data.testimonials : [];
   const [index, setIndex] = useState(0);
 
   if (items.length === 0) return null;

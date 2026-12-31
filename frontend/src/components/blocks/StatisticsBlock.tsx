@@ -55,7 +55,7 @@ function AnimatedCounter({
 
 export function StatisticsBlock({ data }: { data: StatisticsData }) {
   const dark = data.variant !== 'light';
-  const stats = data.stats ?? [];
+  const stats = Array.isArray(data.stats) ? data.stats : [];
 
   return (
     <section

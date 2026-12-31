@@ -6,7 +6,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import type { TechnologyStackData } from '@/types/blocks';
 
 export function TechnologyStackBlock({ data }: { data: TechnologyStackData }) {
-  const groups = data.groups ?? [];
+  const groups = Array.isArray(data.groups) ? data.groups : [];
   const [activeIdx, setActiveIdx] = useState(0);
   const current = groups[activeIdx];
 
@@ -50,7 +50,7 @@ export function TechnologyStackBlock({ data }: { data: TechnologyStackData }) {
                 role="tabpanel"
                 className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
               >
-                {current.items?.map((item, idx) => (
+                {(Array.isArray(current.items) ? current.items : []).map((item, idx) => (
                   <div
                     key={`${item.name}-${idx}`}
                     className="rounded-2xl border border-white/10 bg-[#12141a] p-5 transition-colors hover:border-[#4f7cff]/40"

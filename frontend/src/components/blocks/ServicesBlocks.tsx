@@ -47,7 +47,7 @@ export function ServiceCardBlock({ data }: { data: ServiceCardData }) {
         </p>
       )}
 
-      {data.features && data.features.length > 0 && (
+      {Array.isArray(data.features) && data.features.length > 0 && (
         <ul className="mt-5 space-y-2 text-sm">
           {data.features.map((f, idx) => (
             <li key={idx} className="flex items-start gap-2">
