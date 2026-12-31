@@ -74,8 +74,8 @@ export function ServiceCardBlock({ data }: { data: ServiceCardData }) {
 }
 
 export function ServicesGridBlock({ data }: { data: ServicesGridData }) {
-  const services = data.services ?? [];
-  const cols = data.columns === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
+  const rawServices = Array.isArray(data.services) ? data.services : [];
+  const cols = Number(data.columns) === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
 
   return (
     <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
@@ -90,21 +90,40 @@ export function ServicesGridBlock({ data }: { data: ServicesGridData }) {
           )}
         </div>
 
-        {services.length > 0 && (
+        {rawServices.length > 0 && (
           <div className={`mt-12 grid gap-6 ${cols}`}>
-            {services.map((service) => (
-              <ServiceCardBlock
-                key={service.id}
-                data={{
-                  title: service.title,
-                  description: service.shortSummary || service.excerpt,
-                  icon: service.icon,
-                  badge: service.badge,
-                  link: { title: 'Explore service', url: `/services/${service.slug}` },
-                  features: service.features?.slice(0, 3).map((f) => ({ text: f.title })),
-                }}
-              />
-            ))}
+            {rawServices.map((raw, idx) => {
+              // Support both hydrated ServiceSummary DTOs and raw WP_Post objects from ACF relationship fields.
+              const s = raw as unknown as Record<string, unknown>;
+              const id = (s.id ?? s.ID ?? idx) as number | string;
+              const title = String(s.title ?? s.post_title ?? '');
+              const slug = String(s.slug ?? s.post_name ?? '');
+              const description = String(s.shortSummary ?? s.excerpt ?? s.post_excerpt ?? '');
+              const icon = typeof s.icon === 'string' ? s.icon : undefined;
+              const badge = typeof s.badge === 'string' ? s.badge : undefined;
+              const features = Array.isArray(s.features)
+                ? s.features
+                    .slice(0, 3)
+                    .map((f) => ({
+                      text: typeof f === 'string' ? f : String((f as { title?: string; text?: string }).title ?? (f as { text?: string }).text ?? ''),
+                    }))
+                    .filter((f) => f.text)
+                : [];
+
+              return (
+                <ServiceCardBlock
+                  key={id}
+                  data={{
+                    title,
+                    description,
+                    icon,
+                    badge,
+                    link: { title: 'Explore service', url: slug ? `/services/${slug}` : '/services' },
+                    features,
+                  }}
+                />
+              );
+            })}
           </div>
         )}
       </Container>

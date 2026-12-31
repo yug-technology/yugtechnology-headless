@@ -7,9 +7,15 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Button } from '@/components/ui/Button';
 import type { PricingSectionData } from '@/types/blocks';
 
+function toLines(val: unknown): string[] {
+  if (Array.isArray(val)) return val.map((v) => String(v).trim()).filter(Boolean);
+  if (typeof val === 'string') return val.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  return [];
+}
+
 export function PricingSectionBlock({ data }: { data: PricingSectionData }) {
   const [yearly, setYearly] = useState(false);
-  const tiers = data.tiers ?? [];
+  const tiers = Array.isArray(data.tiers) ? data.tiers : [];
 
   return (
     <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
@@ -65,7 +71,7 @@ export function PricingSectionBlock({ data }: { data: PricingSectionData }) {
                 {tier.description}
               </p>
               <ul className="mt-6 space-y-2.5 text-sm">
-                {tier.features?.map((feat, fIdx) => (
+                {toLines(tier.features).map((feat, fIdx) => (
                   <li key={fIdx} className="flex items-start gap-2">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#18d6a4]" aria-hidden="true" />
                     <span>{feat}</span>

@@ -7,8 +7,20 @@ import { Badge } from '@/components/ui/Badge';
 import { MediaImage } from '@/components/ui/MediaImage';
 import type { PortfolioGridData, PortfolioShowcaseData } from '@/types/blocks';
 
+function normalizeProject(raw: unknown) {
+  const p = raw as Record<string, unknown>;
+  return {
+    id: (p.id ?? p.ID ?? '') as number | string,
+    slug: String(p.slug ?? p.post_name ?? ''),
+    title: String(p.title ?? p.post_title ?? ''),
+    shortDescription: String(p.shortDescription ?? p.post_excerpt ?? ''),
+    featuredImage: (p.featuredImage ?? null) as { id: number; url: string; alt: string; width: number; height: number } | null,
+    categories: Array.isArray(p.categories) ? (p.categories as Array<{ slug: string; name: string }>) : [],
+  };
+}
+
 export function PortfolioGridBlock({ data }: { data: PortfolioGridData }) {
-  const projects = data.projects ?? [];
+  const projects = (Array.isArray(data.projects) ? data.projects : []).map(normalizeProject);
 
   return (
     <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
@@ -67,7 +79,7 @@ export function PortfolioGridBlock({ data }: { data: PortfolioGridData }) {
 }
 
 export function PortfolioShowcaseBlock({ data }: { data: PortfolioShowcaseData }) {
-  const projects = data.projects ?? [];
+  const projects = (Array.isArray(data.projects) ? data.projects : []).map(normalizeProject);
 
   return (
     <section className="bg-[#0a0b0e] py-20 text-[#f5f5f7] sm:py-28">

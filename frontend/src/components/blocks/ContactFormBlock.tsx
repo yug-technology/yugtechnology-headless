@@ -8,14 +8,21 @@ import { Button } from '@/components/ui/Button';
 import { useSubmitContactMutation } from '@/services/wpApi';
 import type { ContactFormBlockData } from '@/types/blocks';
 
+function toLines(val: unknown): string[] {
+  if (Array.isArray(val)) return val.map((v) => String(v).trim()).filter(Boolean);
+  if (typeof val === 'string') return val.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  return [];
+}
+
 export function ContactFormBlock({ data }: { data: ContactFormBlockData }) {
   const [submitContact, { isLoading }] = useSubmitContactMutation();
   const startedAtRef = useRef<number>(Date.now());
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
-  const services = data.service_options?.length
-    ? data.service_options
+  const parsedServices = toLines(data.service_options);
+  const services = parsedServices.length
+    ? parsedServices
     : [
         'WordPress Custom Theme',
         'ACF & Gutenberg Blocks',
@@ -28,8 +35,9 @@ export function ContactFormBlock({ data }: { data: ContactFormBlockData }) {
         'Custom Web Application',
       ];
 
-  const budgets = data.budget_options?.length
-    ? data.budget_options
+  const parsedBudgets = toLines(data.budget_options);
+  const budgets = parsedBudgets.length
+    ? parsedBudgets
     : ['Under $5k', '$5k – $15k', '$15k – $30k', '$30k+'];
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {

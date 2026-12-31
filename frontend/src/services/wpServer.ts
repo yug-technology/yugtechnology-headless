@@ -1,4 +1,14 @@
 import { env } from '@/lib/env';
+import {
+  SEED_GLOBALS,
+  SEED_PAGES,
+  SEED_POSTS,
+  SEED_PROJECTS,
+  SEED_SERVICES,
+  getSeedPostsResponse,
+  getSeedProjectsResponse,
+  getSeedServicesSummary,
+} from '@/lib/seedData';
 import type { PostDetail, PostsListResponse, ProjectDetail, ProjectsListResponse, ServiceDetail, ServiceSummary } from '@/types/content';
 import type { GlobalSettings, PageResponse, SitemapResponse } from '@/types/wordpress';
 
@@ -29,25 +39,38 @@ async function wpFetch<T>(path: string, tags: string[] = []): Promise<T | null> 
   }
 }
 
-export function getGlobals(): Promise<GlobalSettings | null> {
-  return wpFetch<GlobalSettings>('/globals', ['yugtechs:globals']);
+export async function getGlobals(): Promise<GlobalSettings | null> {
+  const data = await wpFetch<GlobalSettings>('/globals', ['yugtechs:globals']);
+  if (data && (data.primaryMenu?.length || data.footerColumns?.length || data.announcement?.message)) {
+    return data;
+  }
+  return env.useSeedContent ? SEED_GLOBALS : data;
 }
 
-export function getPageBySlug(slug: string): Promise<PageResponse | null> {
+export async function getPageBySlug(slug: string): Promise<PageResponse | null> {
   const safeSlug = encodeURIComponent(slug || 'home');
-  return wpFetch<PageResponse>(`/page/${safeSlug}`, [`yugtechs:page:${slug}`]);
+  const data = await wpFetch<PageResponse>(`/page/${safeSlug}`, [`yugtechs:page:${slug}`]);
+  if (data && data.blocks?.length > 0) {
+    return data;
+  }
+  return env.useSeedContent ? (SEED_PAGES[slug] ?? data) : data;
 }
 
 export async function getServices(): Promise<ServiceSummary[]> {
   const res = await wpFetch<{ items: ServiceSummary[] }>('/services', ['yugtechs:services']);
-  return res?.items ?? [];
+  if (res?.items?.length) {
+    return res.items;
+  }
+  return env.useSeedContent ? getSeedServicesSummary() : [];
 }
 
-export function getServiceBySlug(slug: string): Promise<ServiceDetail | null> {
-  return wpFetch<ServiceDetail>(`/services/${encodeURIComponent(slug)}`, [`yugtechs:service:${slug}`]);
+export async function getServiceBySlug(slug: string): Promise<ServiceDetail | null> {
+  const data = await wpFetch<ServiceDetail>(`/services/${encodeURIComponent(slug)}`, [`yugtechs:service:${slug}`]);
+  if (data) return data;
+  return env.useSeedContent ? (SEED_SERVICES.find((s) => s.slug === slug) ?? null) : null;
 }
 
-export function getProjects(params?: {
+export async function getProjects(params?: {
   category?: string;
   technology?: string;
   search?: string;
@@ -61,14 +84,18 @@ export function getProjects(params?: {
   if (params?.page) sp.set('page', String(params.page));
   if (params?.per_page) sp.set('per_page', String(params.per_page));
   const qs = sp.toString() ? `?${sp.toString()}` : '';
-  return wpFetch<ProjectsListResponse>(`/projects${qs}`, ['yugtechs:projects']);
+  const data = await wpFetch<ProjectsListResponse>(`/projects${qs}`, ['yugtechs:projects']);
+  if (data?.items?.length) return data;
+  return env.useSeedContent ? getSeedProjectsResponse(params) : data;
 }
 
-export function getProjectBySlug(slug: string): Promise<ProjectDetail | null> {
-  return wpFetch<ProjectDetail>(`/projects/${encodeURIComponent(slug)}`, [`yugtechs:project:${slug}`]);
+export async function getProjectBySlug(slug: string): Promise<ProjectDetail | null> {
+  const data = await wpFetch<ProjectDetail>(`/projects/${encodeURIComponent(slug)}`, [`yugtechs:project:${slug}`]);
+  if (data) return data;
+  return env.useSeedContent ? (SEED_PROJECTS.find((p) => p.slug === slug) ?? null) : null;
 }
 
-export function getPosts(params?: {
+export async function getPosts(params?: {
   category?: string;
   search?: string;
   featured?: boolean;
@@ -82,11 +109,15 @@ export function getPosts(params?: {
   if (params?.page) sp.set('page', String(params.page));
   if (params?.per_page) sp.set('per_page', String(params.per_page));
   const qs = sp.toString() ? `?${sp.toString()}` : '';
-  return wpFetch<PostsListResponse>(`/posts${qs}`, ['yugtechs:posts']);
+  const data = await wpFetch<PostsListResponse>(`/posts${qs}`, ['yugtechs:posts']);
+  if (data?.items?.length) return data;
+  return env.useSeedContent ? getSeedPostsResponse(params) : data;
 }
 
-export function getPostBySlug(slug: string): Promise<PostDetail | null> {
-  return wpFetch<PostDetail>(`/posts/${encodeURIComponent(slug)}`, [`yugtechs:post:${slug}`]);
+export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
+  const data = await wpFetch<PostDetail>(`/posts/${encodeURIComponent(slug)}`, [`yugtechs:post:${slug}`]);
+  if (data) return data;
+  return env.useSeedContent ? (SEED_POSTS.find((p) => p.slug === slug) ?? null) : null;
 }
 
 export function getSitemapData(): Promise<SitemapResponse | null> {
