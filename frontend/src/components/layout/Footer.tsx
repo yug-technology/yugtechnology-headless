@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import type { GlobalSettings } from '@/types/wordpress';
 
 export function Footer({ globals }: { globals: GlobalSettings | null }) {
   const siteName = globals?.siteName || 'YugTechs';
+  const logo = globals?.logoLight;
   const year = new Date().getFullYear();
   const columns = globals?.footerColumns ?? [];
   const socialLinks = globals?.socialLinks ?? [];
@@ -14,11 +16,23 @@ export function Footer({ globals }: { globals: GlobalSettings | null }) {
       <Container className="py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-semibold">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4f7cff] font-mono text-sm font-bold text-white">
-                Y
-              </span>
-              <span className="font-display">{siteName}</span>
+            <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-semibold" aria-label={`${siteName} home`}>
+              {logo?.url ? (
+                <Image
+                  src={logo.url}
+                  alt={logo.alt || siteName}
+                  width={logo.width || 160}
+                  height={logo.height || 40}
+                  className="h-9 w-auto object-contain"
+                />
+              ) : (
+                <>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4f7cff] font-mono text-sm font-bold text-white">
+                    Y
+                  </span>
+                  <span className="font-display">{siteName}</span>
+                </>
+              )}
             </Link>
             {globals?.footerDescription && (
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#9ba1ae]">

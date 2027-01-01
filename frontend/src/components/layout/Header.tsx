@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
@@ -25,6 +26,7 @@ export function Header({ globals }: { globals: GlobalSettings | null }) {
 
   const navItems = globals?.primaryMenu?.length ? globals.primaryMenu : DEFAULT_NAV_ROUTES;
   const siteName = globals?.siteName || 'YugTechs';
+  const logo = globals?.logoLight;
   const cta = globals?.headerCta ?? { title: 'Start a Project', url: '/contact' };
 
   useEffect(() => {
@@ -56,10 +58,23 @@ export function Header({ globals }: { globals: GlobalSettings | null }) {
           className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-[#f5f5f7]"
           aria-label={`${siteName} home`}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4f7cff] font-mono text-sm font-bold text-white">
-            Y
-          </span>
-          <span className="font-display">{siteName}</span>
+          {logo?.url ? (
+            <Image
+              src={logo.url}
+              alt={logo.alt || siteName}
+              width={logo.width || 160}
+              height={logo.height || 40}
+              priority
+              className="h-9 w-auto object-contain"
+            />
+          ) : (
+            <>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4f7cff] font-mono text-sm font-bold text-white">
+                Y
+              </span>
+              <span className="font-display">{siteName}</span>
+            </>
+          )}
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
