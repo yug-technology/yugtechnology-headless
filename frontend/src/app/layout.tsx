@@ -38,6 +38,11 @@ export const metadata: Metadata = {
   },
   description:
     'YugTechs builds custom WordPress themes, ACF Pro & Gutenberg blocks, Headless CMS platforms, Webflow, Shopify, MERN, and Next.js web applications.',
+  icons: {
+    icon: '/yugtechs-favicon.png',
+    shortcut: '/yugtechs-favicon.png',
+    apple: '/yugtechs-favicon.png',
+  },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
