@@ -5,12 +5,23 @@ import { Button } from '@/components/ui/Button';
 import { MediaImage } from '@/components/ui/MediaImage';
 import type { IntroductionData } from '@/types/blocks';
 
+function resolveVideoUrl(video: IntroductionData['video']): string {
+  if (!video) return '';
+  if (typeof video === 'string') return video.trim();
+  if (typeof video === 'object' && typeof video.url === 'string') return video.url.trim();
+  return '';
+}
+
 export function IntroductionBlock({ data }: { data: IntroductionData }) {
+  const videoUrl = resolveVideoUrl(data.video);
+  const imageUrl = data.media?.url || '';
+  const hasVisual = Boolean(videoUrl || imageUrl);
+
   return (
     <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className={data.media?.url ? 'lg:col-span-6' : 'lg:col-span-9'}>
+          <div className={hasVisual ? 'lg:col-span-6' : 'lg:col-span-9'}>
             {data.eyebrow && <Badge className="mb-4">{data.eyebrow}</Badge>}
             {data.heading && (
               <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
@@ -45,9 +56,22 @@ export function IntroductionBlock({ data }: { data: IntroductionData }) {
             )}
           </div>
 
-          {data.media?.url && (
+          {hasVisual && (
             <div className="overflow-hidden rounded-2xl border border-black/10 bg-white lg:col-span-6">
-              <MediaImage media={data.media} sizes="(max-width: 1024px) 100vw, 50vw" />
+              {videoUrl ? (
+                <video
+                  src={videoUrl}
+                  poster={imageUrl || undefined}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="h-auto w-full object-cover"
+                />
+              ) : (
+                <MediaImage media={data.media} sizes="(max-width: 1024px) 100vw, 50vw" />
+              )}
             </div>
           )}
         </div>

@@ -33,6 +33,7 @@ export interface IntroductionData {
   highlights?: Array<{ label: string; value: string }>;
   cta?: LinkObject;
   media?: MediaObject | null;
+  video?: MediaObject | string | null;
 }
 
 export interface ServicesGridData {
