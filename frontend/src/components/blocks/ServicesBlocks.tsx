@@ -78,7 +78,7 @@ export function ServicesGridBlock({ data }: { data: ServicesGridData }) {
   const cols = Number(data.columns) === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
 
   return (
-    <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
+    <section className="bg-[#f6f5f1] py-12 text-[#111318] md:py-20">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeader eyebrow={data.eyebrow} heading={data.heading} subheading={data.subheading} />

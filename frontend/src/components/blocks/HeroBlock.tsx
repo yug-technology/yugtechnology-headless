@@ -33,7 +33,7 @@ export function HeroBlock({ data }: { data: HeroData }) {
   return (
     <section
       ref={rootRef}
-      className="relative overflow-hidden bg-[#0a0b0e] pb-20 pt-20 text-[#f5f5f7] sm:pb-28 sm:pt-28"
+      className="relative overflow-hidden bg-[#0a0b0e] pb-12 pt-12 text-[#f5f5f7] md:pb-20 md:pt-20"
     >
       {/* Subtle architectural grid & ambient glow */}
       <div

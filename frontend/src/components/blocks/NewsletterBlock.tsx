@@ -25,7 +25,7 @@ export function NewsletterBlock({ data }: { data: NewsletterBlockData }) {
   };
 
   return (
-    <section className="bg-[#0a0b0e] py-16 text-[#f5f5f7]">
+    <section className="bg-[#0a0b0e] py-12 text-[#f5f5f7]">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-[#12141a] p-8 md:flex-row md:items-center">
           <div className="max-w-lg">

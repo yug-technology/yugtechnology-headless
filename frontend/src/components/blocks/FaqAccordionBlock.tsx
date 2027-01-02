@@ -16,7 +16,7 @@ export function FaqAccordionBlock({ data }: { data: FaqAccordionData }) {
   if (faqs.length === 0) return null;
 
   return (
-    <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
+    <section className="bg-[#f6f5f1] py-12 text-[#111318] md:py-20">
       {data.enable_schema !== false && <JsonLd data={buildFaqSchema(faqs)} />}
       <Container size="narrow">
         <SectionHeader

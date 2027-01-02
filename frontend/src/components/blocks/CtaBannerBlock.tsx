@@ -9,7 +9,7 @@ export function CtaBannerBlock({ data }: { data: CtaBannerData }) {
   const isAccent = data.variant === 'accent';
 
   return (
-    <section className="bg-[#0a0b0e] py-20 text-[#f5f5f7] sm:py-24">
+    <section className="bg-[#0a0b0e] py-12 text-[#f5f5f7] md:py-20">
       <Container>
         <div
           className={`relative overflow-hidden rounded-3xl border px-8 py-16 text-center sm:px-14 sm:py-20 ${

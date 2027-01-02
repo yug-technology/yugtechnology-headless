@@ -9,7 +9,7 @@ export function ImageAndContentBlock({ data }: { data: ImageAndContentData }) {
   const imageLeft = data.image_position === 'left';
 
   return (
-    <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
+    <section className="bg-[#f6f5f1] py-12 text-[#111318] md:py-20">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className={`lg:col-span-6 ${imageLeft ? 'lg:order-2' : ''}`}>

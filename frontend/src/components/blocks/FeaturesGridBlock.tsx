@@ -15,7 +15,7 @@ export function FeaturesGridBlock({ data }: { data: FeaturesGridData }) {
   const features = Array.isArray(data.features) ? data.features : [];
 
   return (
-    <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
+    <section className="bg-[#f6f5f1] py-12 text-[#111318] md:py-20">
       <Container>
         <SectionHeader eyebrow={data.eyebrow} heading={data.heading} subheading={data.subheading} />
 

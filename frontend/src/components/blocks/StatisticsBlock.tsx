@@ -59,7 +59,7 @@ export function StatisticsBlock({ data }: { data: StatisticsData }) {
 
   return (
     <section
-      className={dark ? 'bg-[#0a0b0e] py-20 text-[#f5f5f7] sm:py-24' : 'bg-[#f6f5f1] py-20 text-[#111318] sm:py-24'}
+      className={dark ? 'bg-[#0a0b0e] py-12 text-[#f5f5f7] md:py-20' : 'bg-[#f6f5f1] py-12 text-[#111318] md:py-20'}
     >
       <Container>
         <SectionHeader

@@ -11,7 +11,7 @@ export function TechnologyStackBlock({ data }: { data: TechnologyStackData }) {
   const current = groups[activeIdx];
 
   return (
-    <section className="bg-[#0a0b0e] py-20 text-[#f5f5f7] sm:py-28">
+    <section className="bg-[#0a0b0e] py-12 text-[#f5f5f7] md:py-20">
       <Container>
         <SectionHeader
           eyebrow={data.eyebrow}

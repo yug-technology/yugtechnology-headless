@@ -26,7 +26,7 @@ export function AnnouncementBar({
 
   return (
     <div className="relative z-50 border-b border-white/10 bg-[#0a0b0e] text-[#f5f5f7]">
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-10 py-2.5 text-center text-xs sm:text-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-10 py-2.5 text-center text-[9px] sm:text-[12px]">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#18d6a4]" aria-hidden="true" />
         <p className="text-[#d6d9e0]">{message}</p>
         {link?.url && (

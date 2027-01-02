@@ -16,7 +16,7 @@ export function TestimonialsBlock({ data }: { data: TestimonialsData }) {
   const active = items[index];
 
   return (
-    <section className="bg-[#f6f5f1] py-20 text-[#111318] sm:py-28">
+    <section className="bg-[#f6f5f1] py-12 text-[#111318] md:py-20">
       <Container>
         <SectionHeader eyebrow={data.eyebrow} heading={data.heading} className="mb-12" />
 
