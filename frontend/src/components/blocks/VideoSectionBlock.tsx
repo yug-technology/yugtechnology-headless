@@ -24,7 +24,7 @@ export function VideoSectionBlock({ data }: { data: VideoSectionData }) {
         <div className="relative mx-auto aspect-video max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#12141a]">
           {playing && data.video_url ? (
             data.video_type === 'mp4' ? (
-              <video src={data.video_url} controls autoPlay className="h-full w-full object-cover" />
+              <video src={data.video_url} controls autoPlay loop className="h-full w-full object-cover" />
             ) : (
               <iframe
                 src={data.video_url}
